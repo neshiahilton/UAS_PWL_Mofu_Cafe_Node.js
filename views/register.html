@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Register Kasir</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="login-body">
+
+<div class="login-container">
+    <div class="login-card">
+        <div class="login-logo">☕</div>
+        <h2>Register Kasir</h2>
+        <p class="login-sub">Buat akun kasir baru</p>
+
+        <!-- ERROR MESSAGE -->
+        <div id="errorBox" class="login-error" style="display:none;"></div>
+
+        <form action="/auth/register" method="POST">
+            <div class="form-group">
+                <label>Nama Lengkap</label>
+                <input type="text" name="name" placeholder="Nama Anda" required> </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" placeholder="nama@email.com" required> </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Minimal 6 karakter" required> </div>
+            <div class="form-group">
+                <label>Konfirmasi Password</label>
+                <input type="password" name="password_confirmation" placeholder="Ulangi password" required> </div>
+            <button type="submit" class="btn-login">Daftar Sekarang</button>
+        </form>
+
+        <p style="margin-top:15px;font-size:13px;">
+            Sudah punya akun?
+            <a href="/login" style="color:#8b5e3c;font-weight:600;">Login</a>
+        </p>
+    </div>
+</div>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const errorBox = document.getElementById('errorBox');
+
+    if (params.get('error') === 'email') {
+        errorBox.style.display = 'block';
+        errorBox.innerText = 'Email sudah terdaftar';
+    }
+</script>
+
+</body>
+</html>

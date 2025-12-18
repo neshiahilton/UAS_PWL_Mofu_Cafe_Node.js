@@ -1,0 +1,300 @@
+:root {
+    --mofu-brown: linear-gradient(to bottom, #603C2C, #C67C5A);
+    --mofu-bg: #FDFDFD;
+    --mofu-text: #333333;
+    --mofu-green: #10B981;
+}
+
+body {
+    background-color: var(--mofu-bg);
+    font-family: 'Inter', sans-serif;
+    color: var(--mofu-text);
+    display: flex;
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: 80px;
+    background-color: #fff;
+    border-right: 1px solid #f0f0f0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+    position: fixed;
+    height: 100vh;
+    z-index: 100;
+}
+
+.sidebar-logo {
+    width: 40px;
+    margin-bottom: 40px;
+}
+
+.nav-link {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    color: #9CA3AF;
+    transition: all 0.3s;
+    text-decoration: none;
+}
+
+.nav-link:hover, .nav-link.active {
+    background-color: #F9F7F2;
+    color: var(--mofu-brown);
+}
+
+.logout {
+    margin-top: auto;
+}
+
+.main-content1 { flex-grow: 1; margin-left: 80px; padding: 25px; background-color: #F9F9F9; overflow-y: auto;}
+.search-input { border-radius: 12px; background-color: #fcfcfc; border: 1px solid #eee; padding: 10px 15px; }
+.category-pill { border-radius: 10px; padding: 6px 20px; border: 1px solid #eee; background: #eee; color: #666; font-weight: 500; margin-right: 10px; border: none; }
+.category-pill.active { background: var(--mofu-brown); color: white; }
+
+/* Card Menu Modern */
+    .menu-card {
+        position: relative;
+        cursor: pointer;
+        transition: 0.3s;
+        border: 1px solid #f0f0f0;
+        border-radius: 15px;
+        overflow: hidden;
+        background: #fff;
+    }
+    .menu-card:hover:not(.out-of-stock) {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    
+    /* Mute Card untuk Stok Habis */
+    .menu-card.out-of-stock {
+        opacity: 0.6;
+        cursor: not-allowed;
+        filter: grayscale(0.8);
+    }
+    .sold-out-overlay {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(0,0,0,0.4);
+        display: flex; align-items: center; justify-content: center;
+        color: white; font-weight: bold; z-index: 2;
+    }
+
+    /* Badge Diskon Kanan Atas */
+    .promo-badge {
+        position: absolute;
+        top: 10px; right: 10px;
+        background: #FF4D4D;
+        color: white;
+        padding: 4px 8px;
+        border-radius: 8px;
+        font-size: 0.75rem;
+        font-weight: bold;
+        z-index: 3;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    /* Qty Button di Cart */
+    .qty-btn {
+        width: 28px; height: 28px;
+        border-radius: 50%; border: 1px solid #ddd;
+        background: white; display: flex;
+        align-items: center; justify-content: center;
+        transition: 0.2s;
+    }
+    .qty-btn:hover { background: #f8f9fa; border-color: #8D5B44; }
+
+.cart-panel { width: 1000px; border-left: 1px solid #f0f0f0; display: flex; flex-direction: column; background: white; }
+.cart-header { padding: 20px; border-bottom: 1px solid #f0f0f0; }
+.cart-items { flex-grow: 1; padding: 20px; overflow-y: auto; }
+.cart-footer { padding: 20px; border-top: 1px solid #f0f0f0; background: #fff; }
+.btn-checkout { background: var(--mofu-brown); color: white; border-radius: 12px; padding: 15px; width: 100%; border: none; font-weight: 600; display: flex; justify-content: center; align-items: center; gap: 10px; }
+
+   
+/* ======================
+   LOGIN PAGE
+====================== */
+
+.login-body {
+    background: linear-gradient(135deg, #c7906e, #8b5e3c);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins', sans-serif;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+}
+
+.login-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    text-align: center;
+}
+
+.login-logo {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.login-card h2 {
+    margin-bottom: 5px;
+    color: #5a3825;
+}
+
+.login-sub {
+    font-size: 14px;
+    color: #888;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    outline: none;
+    transition: 0.3s;
+    box-sizing: border-box;
+}
+
+.form-group input:focus {
+    border-color: #8b5e3c;
+}
+
+.btn-login {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #8b5e3c, #6f4326);
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.btn-login:hover {
+    opacity: 0.9;
+}
+
+.login-error {
+    background: #ffe0e0;
+    color: #c0392b;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+.payment-method-card {
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 15px 5px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #888;
+}
+
+.payment-method-card.active {
+    background-color: #FFFBEB; /* Kuning pucat sesuai UI */
+    border-color: #FBBF24;
+    color: #333;
+}
+
+.payment-method-card:hover:not(.active) {
+    background-color: #f9f9f9;
+}
+
+
+        /* Content Layout */
+        .main-content2 {
+            flex: 1;
+            margin-left: 80px;
+            padding: 2rem 3rem;
+        }
+
+        /* Card & Table Styling */
+        .member-card {
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            background: #fff;
+        }
+
+        .search-input {
+            background-color: #fff;
+            border: 1px solid #E5E7EB;
+            border-radius: 12px;
+            padding: 0.6rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        .btn-add-member {
+            background-color: var(--mofu-brown);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            padding: 0.6rem 1.5rem;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-add-member:hover {
+            background-color: #704836;
+            color: #fff;
+        }
+
+        .table thead th {
+            background-color: #F9FAFB;
+            color: #6B7280;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 1.25rem 1rem;
+            border-bottom: 1px solid #F3F4F6;
+        }
+
+        .table tbody td {
+            padding: 1.25rem 1rem;
+            border-bottom: 1px solid #F3F4F6;
+        }
+
+        .text-points {
+            color: var(--mofu-green) !important;
+            font-weight: 700;
+        }
+
+        .btn-action { color: #9CA3AF; }
+
+        .modal-content { border-radius: 24px; border: none; padding: 1rem; }

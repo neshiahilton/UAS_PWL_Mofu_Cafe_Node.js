@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Login Kasir</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="login-body">
+
+<div class="login-container">
+    <div class="login-card">
+        <div class="login-logo">☕</div>
+        <h2>Login Kasir</h2>
+        <p class="login-sub">Silakan masuk untuk melanjutkan</p>
+
+        <div id="errorBox" class="login-error" style="display:none;"></div>
+
+        <form action="/auth/login" method="POST">
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" placeholder="nama@email.com" required>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="btn-login shadow-sm">Masuk Sekarang</button>
+        </form>
+        
+        <p style="margin-top:25px; font-size:13px; color: #777;">
+            Belum punya akun? 
+            <a href="/register" style="color:var(--mofu-brown); font-weight:600; text-decoration: none;">
+                Daftar sekarang
+            </a>
+        </p>
+    </div>
+</div>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const errorBox = document.getElementById('errorBox');
+
+    if (params.get('error') === 'email') {
+        errorBox.style.display = 'block';
+        errorBox.innerText = 'Email tidak ditemukan';
+    }
+
+    if (params.get('error') === 'password') {
+        errorBox.style.display = 'block';
+        errorBox.innerText = 'Password salah';
+    }
+</script>
+
+</body>
+</html>

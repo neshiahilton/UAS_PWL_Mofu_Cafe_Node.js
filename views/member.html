@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mofu Cafe - Loyalty Member</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 80px;
+            padding: 2rem 3rem;
+        }
+
+        /* Custom Card & Table */
+        .content-card {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+            padding: 24px;
+            border: 1px solid #F3F4F6;
+        }
+
+        .btn-add-new {
+            background: var(--mofu-brown);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 50px; /* Pill shape sesuai Figma */
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            box-shadow: 0 4px 6px -1px rgba(141, 91, 68, 0.2);
+        }
+        
+        .btn-add-new:hover {
+            background: var(--mofu-brown);
+            color: white;
+        }
+
+        .table thead th {
+            background-color: #F9FAFB;
+            color: #6B7280;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 1rem;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .table tbody td {
+            padding: 1rem;
+            vertical-align: middle;
+            border-bottom: 1px solid #F3F4F6;
+        }
+
+        .badge-points {
+            background-color: #FEF3C7;
+            color: #92400E;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+        }
+
+        .search-input {
+            border-radius: 0 8px 8px 0;
+            border-left: none;
+            background-color: #fff;
+        }
+        .search-icon {
+            border-radius: 8px 0 0 8px;
+            background-color: #fff;
+            border-right: none;
+        }
+        
+        /* === MODAL STYLING (FIGMA STYLE) === */
+        .modal-content {
+            border-radius: 20px;
+            border: none;
+            padding: 1rem;
+        }
+
+        .modal-header { border: none; padding-bottom: 0; }
+        .modal-body { padding: 1.5rem 2rem 2rem 2rem; }
+        
+        .form-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #9CA3AF; /* Abu-abu muda */
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .form-control {
+            border: 1px solid #E5E7EB;
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            font-size: 0.95rem;
+            color: #1F2937;
+        }
+        
+        .form-control:focus {
+            border-color: var(--mofu-brown);
+            box-shadow: 0 0 0 4px rgba(141, 91, 68, 0.1);
+        }
+
+        /* Tombol di Modal */
+        .btn-cancel {
+            background: white;
+            border: 1px solid #E5E7EB;
+            color: #374151;
+            font-weight: 600;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .btn-save {
+            background: var(--mofu-brown);
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        /* Detail Modal Specifics */
+        .points-card {
+            background-color: #DCFCE7; /* Hijau muda Figma */
+            border-radius: 12px;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin: 1.5rem 0;
+            border: 1px solid #bbf7d0;
+        }
+
+        .points-label { color: #166534; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; }
+        .points-value { color: #166534; font-size: 3rem; font-weight: 800; line-height: 1; margin: 0.5rem 0; }
+        .points-currency { color: #166534; font-size: 0.85rem; font-weight: 500; }
+        
+        .avatar-circle {
+            width: 80px; height: 80px;
+            background: linear-gradient(135deg, #8D5B44 0%, #6F4533 100%);
+            color: white;
+            font-size: 2.5rem;
+            font-weight: 600;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%;
+            margin: 0 auto 1rem auto;
+            box-shadow: 0 4px 12px rgba(141, 91, 68, 0.3);
+        }
+
+        .input-group-text {
+            background: white;
+            border-right: none;
+            border-radius: 10px 0 0 10px;
+            border-color: #E5E7EB;
+            color: #9CA3AF;
+        }
+        .input-with-icon {
+            border-left: none;
+            border-radius: 0 10px 10px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <img src="https://cdn-icons-png.flaticon.com/512/924/924514.png" class="sidebar-logo">
+        <a href="/transaction" class="nav-link"><i class="bi bi-shop" style="font-size: 1.4rem;"></i></a>
+        <a href="/members" class="nav-link active"><i class="bi bi-people" style="font-size: 1.4rem;"></i></a>
+        <a href="/logout" class="logout nav-link"><i class="bi bi-box-arrow-left" style="font-size: 1.4rem;"></i></a>
+    </div>
+
+    <div class="main-content">
+        
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h4 class="fw-bold mb-1" style="color: var(--mofu-dark);">Loyalty Member</h4>
+                <p class="text-muted mb-0" style="font-size: 0.9rem;">Kelola data pelanggan dan poin reward.</p>
+            </div>
+            
+            <div class="d-flex align-items-center">
+                <div class="text-end me-3">
+                    <small class="text-muted d-block" style="font-size: 0.7rem;">KASIR</small>
+                    <strong style="font-size: 0.9rem;"><%= user ? user.name : 'Guest' %></strong>
+                </div>
+                <div class="rounded-circle d-flex align-items-center justify-content-center" 
+                     style="width: 40px; height: 40px; background: var(--mofu-brown); color: #fff;">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+                <div class="input-group" style="max-width: 350px;">
+                    <span class="input-group-text search-icon text-muted"><i class="bi bi-search"></i></span>
+                    <input type="text" class="form-control search-input" id="searchMember" placeholder="Cari nama atau no hp...">
+                </div>
+                
+                <button class="btn-add-new" data-bs-toggle="modal" data-bs-target="#addMemberModal">
+                    <i class="bi bi-plus-lg me-1"></i> Daftar Member
+                </button>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th class="ps-4">Nama Member</th>
+                            <th>Kontak</th>
+                            <th>Poin Loyalty</th>
+                            <th>Nilai Tukar</th>
+                            <th class="text-center">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="memberTableBody">
+                        <% if (typeof members !== 'undefined' && members.length > 0) { %>
+                            <% members.forEach((member) => { %>
+                                <tr>
+                                    <td class="ps-4">
+                                        <div class="fw-bold text-dark"><%= member.name %></div>
+                                        <small class="text-muted" style="font-size: 0.75rem;">ID: <%= member.id %></small>
+                                    </td>
+                                    
+                                    <td>
+                                        <div class="d-flex align-items-center mb-1">
+                                            <i class="bi bi-telephone me-2 text-muted" style="font-size: 0.8rem;"></i>
+                                            <span class="fw-semibold text-dark" style="font-size: 0.9rem;"><%= member.phone %></span>
+                                        </div>
+                                        <% if(member.email) { %>
+                                            <div class="d-flex align-items-center">
+                                                <i class="bi bi-envelope me-2 text-muted" style="font-size: 0.8rem;"></i>
+                                                <span class="text-muted" style="font-size: 0.85rem;"><%= member.email %></span>
+                                            </div>
+                                        <% } else { %>
+                                            <span class="text-muted small ps-4">-</span>
+                                        <% } %>
+                                    </td>
+
+                                    <td>
+                                        <span class="badge-points">
+                                            <i class="bi bi-star-fill me-1"></i> <%= member.points %> Poin
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <div class="fw-bold text-success small">
+                                            Setara Rp <%= new Intl.NumberFormat('id-ID').format(member.points * 1000) %>
+                                        </div>
+                                    </td>
+
+                                    <td class="text-center">
+                                        <button class="btn btn-sm btn-light rounded-circle" 
+                                                style="width: 32px; height: 32px; border: 1px solid #E5E7EB;"
+                                                onclick="showMember(
+                                                    '<%= member.name %>', 
+                                                    '<%= member.phone %>', 
+                                                    '<%= member.email || '-' %>', 
+                                                    '<%= member.points %>',
+                                                    '<%= member.created_at || new Date().toISOString() %>' 
+                                                )">
+                                            <i class="bi bi-eye text-muted"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            <% }); %>
+                        <% } else { %>
+                            <tr>
+                                <td colspan="5" class="text-center py-5 text-muted">Belum ada data member.</td>
+                            </tr>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mt-4 pt-3 border-top text-center">
+                <small class="text-muted">
+                    Menampilkan total <%= (typeof members !== 'undefined') ? members.length : 0 %> member
+                </small>
+            </div>
+        </div>
+    </div>
+
+<div class="modal fade" id="addMemberModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg" style="max-width: 600px;">
+            <div class="modal-content shadow-lg">
+                <div class="modal-body">
+                    <h4 class="fw-bold mb-4" style="color: #111827;">Registrasi Member Baru</h4>
+                    
+                    <form id="formAddMember">
+                        <div class="mb-3">
+                            <label class="form-label">NAMA LENGKAP</label>
+                            <input type="text" name="name" class="form-control" placeholder="Contoh: Budi" required>
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label">NOMOR HP</label>
+                                <input type="number" name="phone" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">EMAIL</label>
+                                <input type="email" name="email" class="form-control">
+                            </div>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <button type="button" class="btn btn-cancel w-100" data-bs-dismiss="modal">Batal</button>
+                            </div>
+                            <div class="col-6">
+                                <button type="submit" class="btn btn-save w-100">
+                                    <i class="bi bi-check-lg me-1"></i> Simpan Member
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="showMemberModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered" style="max-width: 450px;">
+            <div class="modal-content shadow-lg position-relative">
+                <button type="button" class="btn-close position-absolute top-0 end-0 m-3" style="z-index: 1056;" data-bs-dismiss="modal" aria-label="Close"></button>
+                
+                <div class="modal-body text-center">
+                    
+                    <div class="avatar-circle" id="detailInitial">R</div>
+                    <h4 class="fw-bold mb-1" style="color: #111827;" id="detailName">Reuben Jelek</h4>
+                    <p class="text-muted small mb-0" id="detailDate">Member sejak 20 November 2025</p>
+
+                    <div class="points-card">
+                        <div class="points-label">TOTAL POIN AKTIF</div>
+                        <div class="points-value" id="detailPoints">15</div>
+                        <div class="points-currency" id="detailValue">Setara Rp 15.000</div>
+                    </div>
+
+                    <div class="text-start">
+                        <label class="form-label">NOMOR HP</label>
+                        <div class="input-group mb-3">
+                            <span class="input-group-text"><i class="bi bi-telephone-fill"></i></span>
+                            <input type="text" class="form-control input-with-icon" id="detailPhone" readonly value="08123456789">
+                        </div>
+
+                        <label class="form-label">EMAIL</label>
+                        <div class="input-group mb-2">
+                            <span class="input-group-text"><i class="bi bi-envelope-fill"></i></span>
+                            <input type="text" class="form-control input-with-icon" id="detailEmail" readonly value="ruben@gmail.com">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+        // 1. Search Logic
+        document.getElementById('searchMember').addEventListener('keyup', function() {
+            let value = this.value.toLowerCase();
+            let rows = document.querySelectorAll('#memberTableBody tr');
+            rows.forEach(row => {
+                let text = row.innerText.toLowerCase();
+                row.style.display = text.includes(value) ? '' : 'none';
+            });
+        });
+
+        // 2. Add Member Logic
+        document.getElementById('formAddMember').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const data = {
+                name: this.name.value,
+                phone: this.phone.value,
+                email: this.email.value
+            };
+            try {
+                const response = await fetch('/members/store', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const result = await response.json();
+                if (result.success) location.reload();
+                else alert(result.message);
+            } catch (error) { console.error(error); }
+        });
+
+        // 3. Show Member Logic
+        function showMember(name, phone, email, points, createdAt) {
+            // Set Header Info
+            document.getElementById('detailName').innerText = name;
+            document.getElementById('detailInitial').innerText = name.charAt(0).toUpperCase();
+            
+            // Format Tanggal (Member Sejak...)
+            const dateObj = new Date(createdAt);
+            const options = { day: 'numeric', month: 'long', year: 'numeric' };
+            const dateStr = dateObj.toLocaleDateString('id-ID', options);
+            document.getElementById('detailDate').innerText = "Member sejak " + dateStr;
+
+            // Set Points & Value
+            document.getElementById('detailPoints').innerText = points;
+            let rupiah = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(points * 1000);
+            document.getElementById('detailValue').innerText = "Setara " + rupiah;
+
+            // Set Inputs
+            document.getElementById('detailPhone').value = phone;
+            document.getElementById('detailEmail').value = email;
+
+            // Show Modal
+            new bootstrap.Modal(document.getElementById('showMemberModal')).show();
+        }
+    </script>
+</body>
+</html>

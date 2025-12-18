@@ -1,0 +1,24 @@
+{
+  "name": "mofucafe_node_js",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "bootstrap": "^5.3.8",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "form-data": "^4.0.5",
+    "fs": "^0.0.1-security",
+    "method-override": "^3.0.0",
+    "multer": "^2.0.2",
+    "node-fetch": "^3.3.2"
+  }
+}
